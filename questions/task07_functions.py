@@ -28,18 +28,26 @@ expenses = [
     {"category": "Entertainment", "amount": 100000},
 ]
 def show_expenses(expenses):
-    print(f"{'No':<3} {'Category':<25} {'Amount'}")
-    for i, item in enumerate(expenses, start=1):
-        print(f"{i:<3} {item['category']:<25} {item['amount']}")
+    no = 1
+    for item in expenses:
+        print(no, item["category"], item["amount"])
+        no += 1
 
 def calculate_total(expenses):
-    return sum(item["amount"] for item in expenses)
+    total = 0
+    for item in expenses:
+        total += item["amount"]
+    return total
 
 def highest_expense(expenses):
-    return max(expenses, key=lambda x: x["amount"])
+    highest = expenses[0]
+    for item in expenses:
+        if item["amount"] > highest["amount"]:
+            highest = item
+    return highest
 
 show_expenses(expenses)
-print(f"\nTotal Expense: Rp{calculate_total(expenses)}")
+print("Total Expense: Rp", calculate_total(expenses))
 
 top = highest_expense(expenses)
-print(f"\nHighest Expense\nCategory : {top['category']}\nAmount   : Rp{top['amount']}")
+print("Highest Expense:", top["category"], "Rp", top["amount"])
