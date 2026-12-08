@@ -34,4 +34,8 @@ expenses = [
     {"category": "Entertainment", "amount": 100000},
 ]
 
-# Write your solution below
+with open("data/expenses.txt", "w") as file:
+    for item in expenses:
+        file.write(f"{item['category']},{item['amount']}\n")
+
+print("Expenses successfully saved.")

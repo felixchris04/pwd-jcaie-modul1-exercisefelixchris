@@ -22,5 +22,16 @@ expenses = [
     }
 ]
 """
+expenses = []
 
-# Write your solution below
+for i in range(5):
+    category = input("Enter expense category: ")
+    amount = int(input("Enter expense amount: "))
+
+    expense = {
+        "category": category,
+        "amount": amount
+    }
+    expenses.append(expense)
+
+print(expenses)

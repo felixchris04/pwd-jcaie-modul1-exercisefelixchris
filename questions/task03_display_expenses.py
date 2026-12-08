@@ -28,4 +28,8 @@ expenses = [
     {"category": "Entertainment", "amount": 100000},
 ]
 
-# Write your solution below
+print(f"{'No':<3} {'Category':<25} {'Amount'}")
+print()
+for i, item in enumerate(expenses, start=1):
+    print(f"{i:<3} {item['category']:<25} {item['amount']}")
+    

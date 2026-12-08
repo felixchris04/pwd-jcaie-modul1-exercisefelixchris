@@ -23,5 +23,8 @@ expenses = [
     {"category": "Transportation", "amount": 20000},
     {"category": "Entertainment", "amount": 100000},
 ]
+total_expense = 0
+for item in expenses:
+    total_expense += item["amount"]
 
-# Write your solution below
+print(f"Total Expense: Rp{total_expense}")

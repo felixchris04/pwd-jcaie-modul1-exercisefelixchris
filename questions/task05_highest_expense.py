@@ -27,4 +27,12 @@ expenses = [
     {"category": "Entertainment", "amount": 100000},
 ]
 
-# Write your solution below
+highest = expenses[0]
+for item in expenses:
+    if item["amount"] > highest["amount"]:
+        highest = item
+
+print("Highest Expense")
+print()
+print(f"Category : {highest['category']}")
+print(f"Amount   : Rp{highest['amount']}")

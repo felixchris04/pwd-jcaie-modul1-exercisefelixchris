@@ -27,5 +27,19 @@ expenses = [
     {"category": "Transportation", "amount": 20000},
     {"category": "Entertainment", "amount": 100000},
 ]
+def show_expenses(expenses):
+    print(f"{'No':<3} {'Category':<25} {'Amount'}")
+    for i, item in enumerate(expenses, start=1):
+        print(f"{i:<3} {item['category']:<25} {item['amount']}")
 
-# Write your solution below
+def calculate_total(expenses):
+    return sum(item["amount"] for item in expenses)
+
+def highest_expense(expenses):
+    return max(expenses, key=lambda x: x["amount"])
+
+show_expenses(expenses)
+print(f"\nTotal Expense: Rp{calculate_total(expenses)}")
+
+top = highest_expense(expenses)
+print(f"\nHighest Expense\nCategory : {top['category']}\nAmount   : Rp{top['amount']}")

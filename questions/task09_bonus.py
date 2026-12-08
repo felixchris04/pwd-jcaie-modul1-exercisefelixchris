@@ -85,3 +85,47 @@ This task combines all concepts from Week 1:
 ✓ Functions
 ✓ File Handling
 """
+
+valid_categories = ["Food and Beverage", "Transportation", "Payment and Installation", "Entertainment", "Others"]
+expenses = []
+
+def add_expense(expenses):
+    cat = input("Category: ")
+    if cat not in valid_categories:
+        return print("Invalid category!")
+    expenses.append({"category": cat, "amount": int(input("Amount: "))})
+    print("Expense added successfully!")
+
+def show_expenses(expenses):
+    print(f"{'No':<3} {'Category':<25} {'Amount'}")
+    for i, x in enumerate(expenses, 1):
+        print(f"{i:<3} {x['category']:<25} {x['amount']}")
+
+def calculate_total(expenses):
+    print(f"Total Expense: Rp{sum(x['amount'] for x in expenses)}")
+
+def search_expense(expenses):
+    cat = input("Enter category: ")
+    matches = [x for x in expenses if x["category"] == cat]
+    if not matches:
+        return print("Expense not found.")
+    for x in matches:
+        print(f"{x['category']} : Rp{x['amount']}")
+
+def save_expenses(expenses):
+    with open("data/expenses.txt", "w") as f:
+        for x in expenses:
+            f.write(f"{x['category']},{x['amount']}\n")
+    print("Expenses successfully saved.")
+
+menus = {"1": add_expense, "2": show_expenses, "3": calculate_total, "4": search_expense, "5": save_expenses}
+
+while True:
+    print("\n========== Expense Tracker ==========\n1. Add Expense\n2. View Expenses\n3. Calculate Total Expense\n4. Search Expense\n5. Save Expenses\n6. Exit")
+    choice = input("\nChoose: ")
+    if choice == "6":
+        break
+    elif choice in menus:
+        menus[choice](expenses)
+    else:
+        print("Invalid choice!")
