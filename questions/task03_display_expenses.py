@@ -28,8 +28,10 @@ expenses = [
     {"category": "Entertainment", "amount": 100000},
 ]
 
-print(f"{'No':<3} {'Category':<25} {'Amount'}")
+print("No  Category  Amount")
 print()
-for i, item in enumerate(expenses, start=1):
-    print(f"{i:<3} {item['category']:<25} {item['amount']}")
-    
+
+no = 1
+for item in expenses:
+    print(no, item["category"], item["amount"])
+    no += 1
